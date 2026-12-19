@@ -1,0 +1,78 @@
+{
+  "base_case_3yr_contribution_profit": 5746245.412093632,
+  "base_case_3yr_cac_spend": 7559436.125502086,
+  "drivers": [
+    {
+      "driver": "blended_take_rate",
+      "label": "Effective take rate (\u00b115bps)",
+      "delta_applied": 0.0015,
+      "metric": "contribution_profit",
+      "base_case_value": 5746245.412093632,
+      "low_case_value": -5009976.340239031,
+      "high_case_value": 16502467.164426291,
+      "low_case_swing": -10756221.752332663,
+      "high_case_swing": 10756221.75233266,
+      "total_swing": 21512443.504665323
+    },
+    {
+      "driver": "blended_processing_cost_rate",
+      "label": "Processing cost rate (\u00b110bps)",
+      "delta_applied": 0.001,
+      "metric": "contribution_profit",
+      "base_case_value": 5746245.412093632,
+      "low_case_value": -1424569.0894614717,
+      "high_case_value": 12917059.913648743,
+      "low_case_swing": -7170814.501555104,
+      "high_case_swing": 7170814.501555111,
+      "total_swing": 14341629.003110215
+    },
+    {
+      "driver": "blended_volume_growth_rate",
+      "label": "Payment volume growth rate (\u00b10.5pt/mo)",
+      "delta_applied": 0.005,
+      "metric": "contribution_profit",
+      "base_case_value": 5746245.412093632,
+      "low_case_value": 550009.3799207387,
+      "high_case_value": 11566309.593566466,
+      "low_case_swing": -5196236.032172893,
+      "high_case_swing": 5820064.181472834,
+      "total_swing": 11016300.213645726
+    },
+    {
+      "driver": "blended_churn_rate",
+      "label": "Merchant churn rate (\u00b10.4pt/mo)",
+      "delta_applied": 0.004,
+      "metric": "contribution_profit",
+      "base_case_value": 5746245.412093632,
+      "low_case_value": 1420704.6034575347,
+      "high_case_value": 10495596.71218029,
+      "low_case_swing": -4325540.808636097,
+      "high_case_swing": 4749351.300086658,
+      "total_swing": 9074892.108722756
+    },
+    {
+      "driver": "corporate_opex_growth",
+      "label": "Corporate opex growth rate (\u00b10.4pt/mo)",
+      "delta_applied": 0.004,
+      "metric": "contribution_profit",
+      "base_case_value": 5746245.412093632,
+      "low_case_value": 1554844.761030645,
+      "high_case_value": 9571502.677912066,
+      "low_case_swing": -4191400.651062987,
+      "high_case_swing": 3825257.265818434,
+      "total_swing": 8016657.916881421
+    },
+    {
+      "driver": "blended_cac",
+      "label": "CAC (\u00b115%, relative)",
+      "delta_applied": 0.15,
+      "metric": "cac_spend",
+      "base_case_value": 7559436.125502086,
+      "low_case_value": 8693351.544327399,
+      "high_case_value": 6425520.706676774,
+      "low_case_swing": 1133915.4188253125,
+      "high_case_swing": -1133915.4188253125,
+      "total_swing": 2267830.837650625
+    }
+  ]
+}
