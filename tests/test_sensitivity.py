@@ -4,7 +4,7 @@ import pytest
 
 from model.drivers import Levers, ModelInputs
 from model.engine import run_model
-from sensitivity.tornado import DRIVERS, _apply
+from sensitivity.tornado import DRIVERS
 
 
 def test_six_named_drivers_including_required_three():
@@ -46,7 +46,7 @@ def test_pricing_swing_close_to_closed_form(tornado, base):
     assert swing == pytest.approx(closed_form, rel=0.03)
 
 
-def test_apply_layers_on_existing_levers():
-    combined = _apply(Levers(price_mult=0.97, txn_growth_add=-0.002), Levers(price_mult=1.05, txn_growth_add=0.001))
+def test_combine_layers_on_existing_levers():
+    combined = Levers(price_mult=0.97, txn_growth_add=-0.002).combine(Levers(price_mult=1.05, txn_growth_add=0.001))
     assert combined.price_mult == pytest.approx(0.97 * 1.05)
     assert combined.txn_growth_add == pytest.approx(-0.001)

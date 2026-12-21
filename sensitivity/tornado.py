@@ -31,15 +31,15 @@ DRIVERS: tuple[SensitivityDriver, ...] = (
     SensitivityDriver(
         key="pricing",
         label="Pricing (take rate and per-txn fee)",
-        range_label="-5% / +5%",
+        range_label="±5%",
         low=Levers(price_mult=0.95),
         high=Levers(price_mult=1.05),
-        why="The one lever management sets directly; a 5% move is roughly +/-12 bps on the blended rate.",
+        why="The one lever management sets directly; a 5% move is roughly ±12 bps on the blended rate.",
     ),
     SensitivityDriver(
         key="txn_growth",
         label="Transaction volume growth",
-        range_label="-0.25 / +0.25 pt per month",
+        range_label="±0.25 pt per month",
         low=Levers(txn_growth_add=-0.0025),
         high=Levers(txn_growth_add=0.0025),
         why="Same-store growth is driven by merchant end-demand, which the business cannot control.",
@@ -47,7 +47,7 @@ DRIVERS: tuple[SensitivityDriver, ...] = (
     SensitivityDriver(
         key="processing_cost",
         label="Processing cost %",
-        range_label="+5% / -5%",
+        range_label="±5%",
         low=Levers(processing_cost_mult=1.05),
         high=Levers(processing_cost_mult=0.95),
         why="Interchange and network fees are the largest cost line and are set by card networks.",
@@ -55,7 +55,7 @@ DRIVERS: tuple[SensitivityDriver, ...] = (
     SensitivityDriver(
         key="churn",
         label="Merchant churn",
-        range_label="+25% / -25%",
+        range_label="±25%",
         low=Levers(churn_mult=1.25),
         high=Levers(churn_mult=0.75),
         why="Retention compounds: churn changes the merchant base every later month is built on.",
@@ -63,7 +63,7 @@ DRIVERS: tuple[SensitivityDriver, ...] = (
     SensitivityDriver(
         key="atv",
         label="Average transaction value",
-        range_label="-5% / +5%",
+        range_label="±5%",
         low=Levers(atv_mult=0.95),
         high=Levers(atv_mult=1.05),
         why="Basket size moves with inflation and consumer mix, and scales ad valorem revenue and cost together.",
@@ -71,25 +71,12 @@ DRIVERS: tuple[SensitivityDriver, ...] = (
     SensitivityDriver(
         key="fraud",
         label="Chargeback and fraud rate",
-        range_label="+30% / -30%",
+        range_label="±30%",
         low=Levers(fraud_mult=1.30),
         high=Levers(fraud_mult=0.70),
         why="Fraud losses are volatile and step up quickly when attack patterns change.",
     ),
 )
-
-
-def _apply(base: Levers, delta: Levers) -> Levers:
-    """Layer a sensitivity flex on top of an existing set of levers."""
-    return Levers(
-        price_mult=base.price_mult * delta.price_mult,
-        txn_growth_add=base.txn_growth_add + delta.txn_growth_add,
-        processing_cost_mult=base.processing_cost_mult * delta.processing_cost_mult,
-        churn_mult=base.churn_mult * delta.churn_mult,
-        atv_mult=base.atv_mult * delta.atv_mult,
-        fraud_mult=base.fraud_mult * delta.fraud_mult,
-        gross_adds_mult=base.gross_adds_mult * delta.gross_adds_mult,
-    )
 
 
 def run_tornado(inputs: ModelInputs | None = None) -> pd.DataFrame:
@@ -98,8 +85,8 @@ def run_tornado(inputs: ModelInputs | None = None) -> pd.DataFrame:
     base_cp = run_model(inputs).total_contribution_profit
     rows = []
     for d in DRIVERS:
-        cp_low = run_model(inputs.with_levers(_apply(inputs.levers, d.low))).total_contribution_profit
-        cp_high = run_model(inputs.with_levers(_apply(inputs.levers, d.high))).total_contribution_profit
+        cp_low = run_model(inputs.with_levers(inputs.levers.combine(d.low))).total_contribution_profit
+        cp_high = run_model(inputs.with_levers(inputs.levers.combine(d.high))).total_contribution_profit
         rows.append(
             {
                 "driver": d.key,

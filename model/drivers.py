@@ -93,8 +93,17 @@ class Levers:
     fraud_mult: float = 1.0  # scales fraud_loss_rate
     gross_adds_mult: float = 1.0  # scales gross_adds_per_month
 
-    def with_(self, **changes: float) -> Levers:
-        return replace(self, **changes)
+    def combine(self, other: Levers) -> Levers:
+        """Layer another set of levers on top of this one (multipliers multiply, additions add)."""
+        return Levers(
+            price_mult=self.price_mult * other.price_mult,
+            txn_growth_add=self.txn_growth_add + other.txn_growth_add,
+            processing_cost_mult=self.processing_cost_mult * other.processing_cost_mult,
+            churn_mult=self.churn_mult * other.churn_mult,
+            atv_mult=self.atv_mult * other.atv_mult,
+            fraud_mult=self.fraud_mult * other.fraud_mult,
+            gross_adds_mult=self.gross_adds_mult * other.gross_adds_mult,
+        )
 
 
 SEGMENTS: tuple[SegmentDrivers, ...] = (
