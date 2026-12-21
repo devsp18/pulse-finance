@@ -9,4 +9,3 @@ venv/
 .ruff_cache/
 data/
 output/
-CLAUDE.md

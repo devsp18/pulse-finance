@@ -34,7 +34,7 @@ DRIVERS: tuple[SensitivityDriver, ...] = (
         range_label="±5%",
         low=Levers(price_mult=0.95),
         high=Levers(price_mult=1.05),
-        why="The one lever management sets directly; a 5% move is roughly ±12 bps on the blended rate.",
+        why="The one lever management sets directly; a 5% move is roughly ±13 bps on the blended rate.",
     ),
     SensitivityDriver(
         key="txn_growth",
