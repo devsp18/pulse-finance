@@ -1,7 +1,5 @@
-# Core model build: standard library only (json, pathlib).
-# Listed here for completeness / explicitness of what each stage uses.
-
-# Required only for the Streamlit Cloud deployment (streamlit_app.py).
-# The core model-build pipeline above does not need these.
-streamlit>=1.35.0
-pandas>=2.0.0
+numpy>=1.26
+pandas>=2.2
+plotly>=5.22
+streamlit>=1.50
+openpyxl>=3.1
